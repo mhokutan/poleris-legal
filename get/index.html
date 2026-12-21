@@ -4,18 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Get Poleris</title>
+<title>You’re invited to Poleris</title>
+<meta name="description" content="Open the invite in Poleris, a calm manifestation journal. Free on iPhone and Android.">
+<!-- Sabit onizleme etiketleri: davet kodu ya da kullanici adi ASLA burada yer almaz. Repoda gorsel yok, og:image yok. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Poleris">
+<meta property="og:title" content="You’re invited to Poleris">
+<meta property="og:description" content="Open the invite in Poleris, a calm manifestation journal. Free on iPhone and Android.">
+<meta property="og:url" content="https://mhokutan.github.io/poleris-legal/get/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="You’re invited to Poleris">
+<meta name="twitter:description" content="Open the invite in Poleris, a calm manifestation journal. Free on iPhone and Android.">
 <link rel="stylesheet" href="../style.css">
 <style>
-  .stores { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .stores { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
   .store { display: inline-block; padding: 12px 20px; border: 1px solid #D9A94B; border-radius: 10px; font-family: system-ui, sans-serif; text-decoration: none; }
-  .invite { display: none; margin: 24px 0 8px; padding: 20px; border: 1px solid #D9A94B; border-radius: 14px; }
-  .invite h2 { margin-top: 0; }
-  .code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 28px; letter-spacing: 3px; margin: 12px 0; word-break: break-all; }
+  .card { display: none; margin: 24px 0 8px; padding: 20px; border: 1px solid #D9A94B; border-radius: 14px; }
+  .card h2 { margin-top: 0; }
+  .path { margin-top: 20px; padding-top: 16px; border-top: 1px solid #23263B; }
+  .path h3 { margin: 0 0 8px; font-size: 1.05rem; color: #F0EDE4; }
+  .code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 28px; letter-spacing: 3px; margin: 12px 0; word-break: break-all; color: #F0EDE4; }
+  .facts { margin: 4px 0 0; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0; }
-  .btn { display: inline-block; padding: 12px 20px; border-radius: 10px; border: 1px solid #D9A94B; background: transparent; color: inherit; font: inherit; font-family: system-ui, sans-serif; cursor: pointer; text-decoration: none; }
+  .btn { display: inline-block; min-height: 44px; box-sizing: border-box; padding: 12px 20px; border-radius: 10px; border: 1px solid #D9A94B; background: transparent; color: #D9A94B; font: inherit; font-family: system-ui, sans-serif; line-height: 1.2; cursor: pointer; text-decoration: none; }
   .btn.primary { background: #D9A94B; color: #0E1A26; }
+  .btn:focus-visible, .store:focus-visible { outline: 2px solid #F0EDE4; outline-offset: 2px; }
   .steps { margin: 8px 0 0; padding-left: 20px; }
+  .note { margin: 8px 0 0; }
+  .qr { display: none; margin: 24px 0 8px; }
+  .qr svg { width: 180px; height: 180px; display: block; margin-top: 8px; border-radius: 6px; }
 </style>
 </head>
 <body>
@@ -25,103 +42,408 @@
 </header>
 <h1>Poleris: Manifestation Journal</h1>
 
-<section class="invite" id="invite">
-  <h2 id="i-title">You are invited to an Intention Circle</h2>
-  <p id="i-lead">Your invite code:</p>
-  <div class="code" id="i-code"></div>
-  <div class="actions">
-    <a class="btn primary" id="i-open" href="#">Open in Poleris</a>
-    <button class="btn" id="i-copy" type="button">Copy code</button>
+<!-- Niyet Cemberi daveti (?circle=<10 hex>) -->
+<section class="card" id="circle" aria-labelledby="c-title">
+  <h2 id="c-title">You’re invited to a circle</h2>
+  <p id="c-lead">Your invite code:</p>
+  <div class="code" id="c-code"></div>
+  <p class="facts muted" id="c-facts">Valid for 48 hours. For one person. Intention Circle needs an account.</p>
+
+  <div class="path">
+    <h3 id="c-have">Have Poleris? Open it</h3>
+    <div class="actions"><a class="btn primary" id="c-open" href="#">Open in Poleris</a></div>
+    <p class="note muted" id="c-then">Then tap “Join the circle”.</p>
+    <p class="note muted" id="c-hint">If nothing happens, Poleris is not installed on this phone yet.</p>
   </div>
-  <p id="i-copied" class="muted" style="display:none">Copied.</p>
-  <p id="i-how">If the app does not open, or you install it now:</p>
-  <ol class="steps">
-    <li id="i-s1">Install Poleris and open it.</li>
-    <li id="i-s2">Go to Profile &gt; Intention Circle.</li>
-    <li id="i-s3">Tap "Have an invite code?" and enter the code above.</li>
-  </ol>
+
+  <div class="path">
+    <h3 id="c-new">New to Poleris? Copy the code first, then install</h3>
+    <ol class="steps">
+      <li>
+        <div class="actions"><button class="btn primary" id="c-copy" type="button">Copy code</button></div>
+        <p class="muted note" id="c-copied" role="status" aria-live="polite"></p>
+      </li>
+      <li>
+        <span id="c-s-install">Install Poleris, open it and create an account.</span>
+        <div class="stores">
+          <a class="store s-ios" href="#">Download on the App Store</a>
+          <a class="store s-android" href="#">Get it on Google Play</a>
+        </div>
+      </li>
+      <li id="c-s-go">Go to Profile &gt; Intention Circle.</li>
+      <li id="c-s-enter">Tap “Have an invite code?”, paste the code and tap “Join with this code”.</li>
+    </ol>
+  </div>
 </section>
 
-<p id="lead">Write what you want. Come back to it every day with a small step, a short note and a quiet minute.</p>
-<div class="stores">
-  <a class="store" id="ios" href="https://apps.apple.com/app/id6792844860">Download on the App Store</a>
-  <a class="store" id="android" href="https://play.google.com/store/apps/details?id=com.miapera.poleris">Get it on Google Play</a>
+<!-- Arkadas daveti (?ref=<kullanici adi>&ct=invite) -->
+<section class="card" id="friend" aria-labelledby="f-title">
+  <h2 id="f-title">You’re invited to Poleris</h2>
+  <p id="f-by"></p>
+  <div class="code" id="f-handle"></div>
+
+  <div class="path">
+    <h3 id="f-have">Have Poleris? Open it</h3>
+    <div class="actions"><a class="btn primary" id="f-open" href="#">Open in Poleris</a></div>
+    <p class="note muted" id="f-hint">If nothing happens, Poleris is not installed on this phone yet.</p>
+  </div>
+
+  <div class="path">
+    <h3 id="f-new">New to Poleris? Install it, then add your friend</h3>
+    <ol class="steps">
+      <li>
+        <div class="actions"><button class="btn primary" id="f-copy" type="button">Copy username</button></div>
+        <p class="muted note" id="f-copied" role="status" aria-live="polite"></p>
+      </li>
+      <li>
+        <span id="f-s-install">Install Poleris, open it and create an account.</span>
+        <div class="stores">
+          <a class="store s-ios" href="#">Download on the App Store</a>
+          <a class="store s-android" href="#">Get it on Google Play</a>
+        </div>
+      </li>
+      <li id="f-s-go">Go to Profile &gt; Friends.</li>
+      <li id="f-s-enter"></li>
+    </ol>
+    <p class="note muted" id="f-note"></p>
+  </div>
+</section>
+
+<!-- Genel acilis (paylasim kartlari ?ct=share_*, gecersiz davet) -->
+<section class="card" id="generic" aria-labelledby="g-title">
+  <h2 id="g-title">You’re invited to Poleris</h2>
+  <p id="g-lead">Write what you want. Come back to it every day with a small step, a short note and a quiet minute.</p>
+  <p class="note" id="g-invalid" style="display:none"></p>
+  <div class="path">
+    <h3 id="g-have">Have Poleris? Open it</h3>
+    <div class="actions"><a class="btn primary" id="g-open" href="#">Open in Poleris</a></div>
+  </div>
+  <div class="path">
+    <h3 id="g-new">New to Poleris? Install it</h3>
+    <div class="stores">
+      <a class="store s-ios" href="#">Download on the App Store</a>
+      <a class="store s-android" href="#">Get it on Google Play</a>
+    </div>
+  </div>
+</section>
+
+<section class="qr" id="qr">
+  <p class="muted" id="qr-text">On a computer? Scan this with your phone camera to open this page on your phone.</p>
+  <div id="qr-box"></div>
+</section>
+
+<div id="plain">
+  <p id="lead">Write what you want. Come back to it every day with a small step, a short note and a quiet minute.</p>
+  <div class="stores">
+    <a class="store" id="ios" href="https://apps.apple.com/app/id6792844860">Download on the App Store</a>
+    <a class="store" id="android" href="https://play.google.com/store/apps/details?id=com.miapera.poleris">Get it on Google Play</a>
+  </div>
 </div>
-<p class="muted">No cookies and no tracking on this page.</p>
+<p class="muted" id="notrack">No cookies and no tracking on this page.</p>
 </div>
 <script>
-  // Cihaza göre mağazaya yönlendirir. Kaynak bilgisi (utm_* veya kısa `ct`, ör. bio_tiktok,
-  // pin_03, invite) Play'in kurulum referansına, `ct` ayrıca App Store bağlantısına eklenir.
-  // Sadece harf, rakam, _ ve - kabul edilir; kimlik bilgisi yoktur.
+  // Davet ve paylasim sayfasi. Cerez yok, izleme yok, dis betik yok. Tum degiskenler textContent ile yazilir.
   //
-  // Niyet Çemberi daveti (`?circle=<10 hex>`): sayfa mağazaya OTOMATİK yönlendirmez (kod kaybolurdu).
-  // Kodu gösterir, "Poleris'te aç" (poleris://circle?circle=<kod>; Android'de intent://, uygulama yoksa Play)
-  // ve "Kodu kopyala" düğmeleri ile uygulamadaki elle kod girişi adımlarını yazar. Kod yalnız ^[0-9a-f]{10}$
-  // ise kullanılır ve textContent ile yazılır.
+  // Modlar:
+  // - ?circle=<10 hex>: Niyet Cemberi daveti. Kod gosterilir; "Poleris var mi? Ac" (poleris://circle?circle=<kod>,
+  //   Android'de intent://) ile "Yeni misin? Once kodu kopyala, sonra kur" ayrilir. 48 saat, tek kisi, hesap gerekir.
+  // - ?ref=<kullanici adi>&ct=invite: arkadas daveti. Uygulamadaki kuralla ayni dogrulama
+  //   (lib/friends/invite.ts parseInviteRef: bastaki @ atilir, trim, kucuk harf, ^[a-z0-9_]{3,20}$).
+  //   Ac: poleris://friends/hub?ref=<ad> (uygulama ref'i her acilis URL'sinden okur, _layout.tsx).
+  // - ?ct=share_<tur>, ct=invite/circle, gecersiz ref ya da gecersiz circle: otomatik yonlendirme YOK; "Ac" + magaza.
+  // - Parametresiz ya da diger ct (bio_tiktok, pin_03 ...): telefonda eskisi gibi magazaya otomatik yonlendirir.
+  // Etiketler uygulamanin i18n metinleriyle birebir aynidir (A): cember210.*, invite.invitedBy.*, tabs.profile, profile.friends.title.
   (function () {
+    var BASE = 'https://mhokutan.github.io/poleris-legal/get/';
+    var PKG = 'com.miapera.poleris';
     var ua = navigator.userAgent || '';
     var isAndroid = /android/i.test(ua);
-    var isIOS = /iphone|ipad|ipod|macintosh.*mobile/i.test(ua);
+    // iPadOS Safari masaustu kipinde "Macintosh" der; dokunmatik nokta sayisiyla ayirt edilir.
+    var isIOS = /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1);
+    var isPhone = isAndroid || isIOS;
     var params = new URLSearchParams(location.search);
     var safe = function (v) { return /^[A-Za-z0-9_-]{1,40}$/.test(v || '') ? v : ''; };
+    var $ = function (id) { return document.getElementById(id); };
+
     var utm = [];
     params.forEach(function (v, k) { if (/^utm_(source|medium|campaign)$/.test(k) && safe(v)) utm.push(k + '=' + v); });
     var ct = safe(params.get('ct'));
     if (ct && !params.get('utm_source')) utm.push('utm_source=' + ct, 'utm_medium=link');
-    if (ct) document.getElementById('ios').href += '?ct=' + ct;
-    var play = document.getElementById('android');
-    if (utm.length) play.href += '&referrer=' + encodeURIComponent(utm.join('&'));
+    var iosHref = $('ios').href + (ct ? '?ct=' + ct : '');
+    var playHref = $('android').href + (utm.length ? '&referrer=' + encodeURIComponent(utm.join('&')) : '');
+    $('ios').href = iosHref;
+    $('android').href = playHref;
 
-    var raw = (params.get('circle') || '').trim().toLowerCase();
-    var code = /^[0-9a-f]{10}$/.test(raw) ? raw : '';
+    var rawCode = (params.get('circle') || '').trim().toLowerCase();
+    var code = /^[0-9a-f]{10}$/.test(rawCode) ? rawCode : '';
+    var rawRef = params.get('ref') || '';
+    var refNorm = rawRef.replace(/^\s*@+/, '').trim().toLowerCase();
+    var ref = /^[a-z0-9_]{3,20}$/.test(refNorm) ? refNorm : '';
 
-    if (!code) {
-      if (isAndroid) location.replace(play.href);
-      else if (isIOS) location.replace(document.getElementById('ios').href);
+    var mode;
+    if (code) mode = 'circle';
+    else if (params.has('circle')) mode = 'generic';
+    else if (ref) mode = 'friend';
+    else if (params.has('ref') || ct === 'invite' || ct === 'circle' || /^share_/.test(ct)) mode = 'generic';
+    else mode = 'plain';
+
+    if (mode === 'plain' && isPhone) {
+      location.replace(isAndroid ? playHref : iosHref);
       return;
     }
 
-    var lang = (navigator.language || 'en').slice(0, 2).toLowerCase();
-    var T = {
-      en: ['You are invited to an Intention Circle', 'Your invite code:', 'Open in Poleris', 'Copy code', 'Copied.',
-           'If the app does not open, or you install it now:', 'Install Poleris and open it.',
-           'Go to Profile > Intention Circle.', 'Tap "Have an invite code?" and enter the code above.'],
-      tr: ['Bir Niyet Çemberi\'ne davet edildin', 'Davet kodun:', 'Poleris\'te aç', 'Kodu kopyala', 'Kopyalandı.',
-           'Uygulama açılmazsa ya da şimdi kuracaksan:', 'Poleris\'i kur ve aç.',
-           'Profil > Niyet Çemberi\'ne git.', '"Davet kodun mu var?" alanına yukarıdaki kodu gir.'],
-      fr: ['Tu es invité·e dans un Cercle d’intentions', 'Ton code d\'invitation :', 'Ouvrir dans Poleris', 'Copier le code', 'Copié.',
-           'Si l\'app ne s\'ouvre pas, ou si tu l\'installes maintenant :', 'Installe Poleris et ouvre-la.',
-           'Va dans Profil > Cercle d’intentions.', 'Touche « Tu as un code d’invitation ? » et saisis le code ci-dessus.']
+    // ---- Dil ----
+    // A: uygulamadaki birebir metinler (poleris/src/i18n, dal claude/poleris-2.10-ui @ 6b9c12cd).
+    // B: bu sayfanin kendi cumleleri; {..} yerine A metinleri konur.
+    var A = {
+      en: { profile: 'Profile', friends: 'Friends', circle: 'Intention Circle', codeLabel: 'Have an invite code?', codeSubmit: 'Join with this code', invited: 'You’re invited to a circle', join: 'Join the circle', sheetSub: 'Valid for 48 hours. For one person.', needsAccount: 'Intention Circle needs an account', codeInvalid: 'That code doesn’t look right. It has 10 letters and numbers.', whoInvited: 'Who invited you?', whoSubmit: 'Send request', invitedBy: 'Invited by @{{handle}}', search: 'Add a friend' },
+      tr: { profile: 'Profil', friends: 'Arkadaşlar', circle: 'Niyet Çemberi', codeLabel: 'Davet kodun mu var?', codeSubmit: 'Bu kodla katıl', invited: 'Bir çembere çağrıldın', join: 'Çembere katıl', sheetSub: '48 saat geçerli. Tek kişi için.', needsAccount: 'Niyet Çemberi için hesap gerekir', codeInvalid: 'Bu kod doğru görünmüyor. 10 harf ve rakamdan oluşur.', whoInvited: 'Seni kim davet etti?', whoSubmit: 'İstek gönder', invitedBy: '@{{handle}} seni davet etti', search: 'Arkadaş ekle' },
+      fr: { profile: 'Profil', friends: 'Amis', circle: 'Cercle d’intentions', codeLabel: 'Tu as un code d’invitation\u202f?', codeSubmit: 'Rejoindre avec ce code', invited: 'Un cercle t’invite', join: 'Rejoindre le cercle', sheetSub: 'Valable 48 heures. Pour une seule personne.', needsAccount: 'Le Cercle d’intentions demande un compte', codeInvalid: 'Ce code ne semble pas correct. Il compte 10 lettres et chiffres.', whoInvited: 'Qui t’a envoyé l’invitation\u202f?', whoSubmit: 'Envoyer la demande', invitedBy: 'Invitation de @{{handle}}', search: 'Ajouter un ami' },
+      es: { profile: 'Perfil', friends: 'Amigos', circle: 'Círculo de Intenciones', codeLabel: '¿Tienes un código de invitación?', codeSubmit: 'Unirme con este código', invited: 'Te invitaron a un círculo', join: 'Unirme al círculo', sheetSub: 'Válido 48 horas. Para una sola persona.', needsAccount: 'El Círculo de Intenciones necesita una cuenta', codeInvalid: 'Ese código no parece correcto. Tiene 10 letras y números.', whoInvited: '¿Quién te invitó?', whoSubmit: 'Enviar solicitud', invitedBy: 'Te invitó @{{handle}}', search: 'Agregar un amigo' },
+      pt: { profile: 'Perfil', friends: 'Amigos', circle: 'Círculo de Intenções', codeLabel: 'Tem um código de convite?', codeSubmit: 'Entrar com este código', invited: 'Você foi convidado para um círculo', join: 'Entrar no círculo', sheetSub: 'Vale por 48 horas. Para uma pessoa.', needsAccount: 'O Círculo de Intenções precisa de uma conta', codeInvalid: 'Esse código não parece certo. Ele tem 10 letras e números.', whoInvited: 'Quem te convidou?', whoSubmit: 'Enviar pedido', invitedBy: 'Convite de @{{handle}}', search: 'Adicionar amigo' },
+      de: { profile: 'Profil', friends: 'Freunde', circle: 'Intentionskreis', codeLabel: 'Hast du einen Einladungscode?', codeSubmit: 'Mit diesem Code beitreten', invited: 'Du bist zu einem Kreis eingeladen', join: 'Dem Kreis beitreten', sheetSub: '48 Stunden gültig. Für eine Person.', needsAccount: 'Der Intentionskreis braucht ein Konto', codeInvalid: 'Dieser Code sieht nicht richtig aus. Er hat 10 Buchstaben und Ziffern.', whoInvited: 'Wer hat dich eingeladen?', whoSubmit: 'Anfrage senden', invitedBy: 'Eingeladen von @{{handle}}', search: 'Freund hinzufügen' },
+      it: { profile: 'Profilo', friends: 'Amici', circle: 'Cerchio delle Intenzioni', codeLabel: 'Hai un codice di invito?', codeSubmit: 'Unisciti con questo codice', invited: 'Un cerchio ti ha invitato', join: 'Unisciti al cerchio', sheetSub: 'Valido 48 ore. Per una sola persona.', needsAccount: 'Il Cerchio delle Intenzioni richiede un account', codeInvalid: 'Questo codice non sembra corretto. Ha 10 lettere e numeri.', whoInvited: 'Chi ti ha invitato?', whoSubmit: 'Invia richiesta', invitedBy: 'Invito da @{{handle}}', search: 'Aggiungi un amico' },
+      ja: { profile: 'プロフィール', friends: '友だち', circle: 'インテンション・サークル', codeLabel: '招待コードをお持ちですか？', codeSubmit: 'このコードで参加する', invited: 'サークルに招待されました', join: 'サークルに参加する', sheetSub: '48時間有効。1人用です。', needsAccount: 'インテンション・サークルにはアカウントが必要です', codeInvalid: 'コードが正しくないようです。英数字10文字です。', whoInvited: '誰から招待されましたか？', whoSubmit: 'リクエストを送る', invitedBy: '@{{handle}}さんからの招待', search: '友だちを追加' },
+      ko: { profile: '프로필', friends: '친구', circle: '의도 서클', codeLabel: '초대 코드가 있나요?', codeSubmit: '이 코드로 참여하기', invited: '서클에 초대받았어요', join: '서클에 참여하기', sheetSub: '48시간 동안 유효해요. 한 사람용이에요.', needsAccount: '의도 서클에는 계정이 필요해요', codeInvalid: '코드가 올바르지 않은 것 같아요. 영문과 숫자 10자예요.', whoInvited: '누가 초대했나요?', whoSubmit: '요청 보내기', invitedBy: '@{{handle}} 님의 초대', search: '친구 추가' }
     };
-    var t = T[lang] || T.en;
-    var ids = ['i-title', 'i-lead', 'i-open', 'i-copy', 'i-copied', 'i-how', 'i-s1', 'i-s2', 'i-s3'];
-    for (var i = 0; i < ids.length; i++) document.getElementById(ids[i]).textContent = t[i];
-    if (lang === 'tr' || lang === 'fr') document.documentElement.lang = lang;
+    var B = {
+      en: { title: 'You’re invited to Poleris', codeLead: 'Your invite code:', have: 'Have Poleris? Open it', open: 'Open in Poleris', then: 'Then tap “{x}”.', hint: 'If nothing happens, Poleris is not installed on this phone yet.', newCircle: 'New to Poleris? Copy the code first, then install', copyCode: 'Copy code', copyHandle: 'Copy username', copied: 'Copied.', copyFail: 'Copying didn’t work. Select the text above and copy it.', install: 'Install Poleris, open it and create an account.', go: 'Go to {x}.', circleEnter: 'Tap “{label}”, paste the code and tap “{submit}”.', newFriend: 'New to Poleris? Install it, then add your friend', friendEnter: 'Under “{label}”, type {handle} and tap “{submit}”.', friendNote: '“{label}” is shown only in your first 14 days. After that, use “{search}”.', newGeneric: 'New to Poleris? Install it', lead: 'Write what you want. Come back to it every day with a small step, a short note and a quiet minute.', qr: 'On a computer? Scan this with your phone camera to open this page on your phone.', ios: 'Download on the App Store', android: 'Get it on Google Play', noTrack: 'No cookies and no tracking on this page.', end: '.', sep: ' ' },
+      tr: { title: 'Poleris’e davet edildin', codeLead: 'Davet kodun:', have: 'Poleris sende var mı? Uygulamada aç', open: 'Poleris’te aç', then: 'Sonra “{x}” düğmesine dokun.', hint: 'Hiçbir şey olmazsa Poleris bu telefonda henüz kurulu değildir.', newCircle: 'Poleris’te yeni misin? Önce kodu kopyala, sonra kur', copyCode: 'Kodu kopyala', copyHandle: 'Kullanıcı adını kopyala', copied: 'Kopyalandı.', copyFail: 'Kopyalanamadı. Yukarıdaki metni seçip kopyala.', install: 'Poleris’i kur, aç ve bir hesap oluştur.', go: '{x} bölümüne git.', circleEnter: '“{label}” alanına dokun, kodu yapıştır ve “{submit}” düğmesine dokun.', newFriend: 'Poleris’te yeni misin? Kur, sonra arkadaşını ekle', friendEnter: '“{label}” altında {handle} yaz ve “{submit}” düğmesine dokun.', friendNote: '“{label}” yalnızca ilk 14 gününde görünür. Sonrasında “{search}” bölümünü kullan.', newGeneric: 'Poleris’te yeni misin? Uygulamayı kur', lead: 'İstediğini yaz. Her gün küçük bir adım, kısa bir not ve sessiz bir dakikayla ona geri dön.', qr: 'Bilgisayarda mısın? Bu sayfayı telefonunda açmak için kodu telefon kamerasıyla tara.', ios: 'App Store’dan indir', android: 'Google Play’den al', noTrack: 'Bu sayfada çerez ve izleme yok.', end: '.', sep: ' ' },
+      fr: { title: 'On t’invite sur Poleris', codeLead: 'Ton code d’invitation\u202f:', have: 'Tu as Poleris\u202f? Ouvre l’app', open: 'Ouvrir dans Poleris', then: 'Touche ensuite «\u202f{x}\u202f».', hint: 'Si rien ne se passe, Poleris n’est pas encore installée sur ce téléphone.', newCircle: 'Nouveau sur Poleris\u202f? Copie d’abord le code, puis installe l’app', copyCode: 'Copier le code', copyHandle: 'Copier l’identifiant', copied: 'Copié.', copyFail: 'La copie n’a pas marché. Sélectionne le texte ci-dessus et copie-le.', install: 'Installe Poleris, ouvre l’app et crée un compte.', go: 'Va dans {x}.', circleEnter: 'Touche «\u202f{label}\u202f», colle le code et touche «\u202f{submit}\u202f».', newFriend: 'Nouveau sur Poleris\u202f? Installe l’app, puis ajoute ton ami', friendEnter: 'Sous «\u202f{label}\u202f», saisis {handle} et touche «\u202f{submit}\u202f».', friendNote: '«\u202f{label}\u202f» n’apparaît que pendant tes 14 premiers jours. Ensuite, utilise «\u202f{search}\u202f».', newGeneric: 'Nouveau sur Poleris\u202f? Installe l’app', lead: 'Écris ce que tu veux. Reviens-y chaque jour avec un petit pas, une courte note et une minute de calme.', qr: 'Sur un ordinateur\u202f? Scanne ce code avec l’appareil photo de ton téléphone pour y ouvrir cette page.', ios: 'Télécharger dans l’App Store', android: 'Disponible sur Google Play', noTrack: 'Aucun cookie et aucun suivi sur cette page.', end: '.', sep: ' ' },
+      es: { title: 'Te invitaron a Poleris', codeLead: 'Tu código de invitación:', have: '¿Ya tienes Poleris? Abre la app', open: 'Abrir en Poleris', then: 'Después toca “{x}”.', hint: 'Si no pasa nada, Poleris aún no está instalada en este teléfono.', newCircle: '¿Nuevo en Poleris? Primero copia el código y luego instala la app', copyCode: 'Copiar código', copyHandle: 'Copiar nombre de usuario', copied: 'Copiado.', copyFail: 'No se pudo copiar. Selecciona el texto de arriba y cópialo.', install: 'Instala Poleris, ábrela y crea una cuenta.', go: 'Ve a {x}.', circleEnter: 'Toca “{label}”, pega el código y toca “{submit}”.', newFriend: '¿Nuevo en Poleris? Instala la app y luego agrega a quien te invitó', friendEnter: 'En “{label}”, escribe {handle} y toca “{submit}”.', friendNote: '“{label}” solo aparece en tus primeros 14 días. Después, usa “{search}”.', newGeneric: '¿Nuevo en Poleris? Instala la app', lead: 'Escribe lo que quieres. Vuelve a ello cada día con un pequeño paso, una nota corta y un minuto de calma.', qr: '¿Estás en una computadora? Escanea esto con la cámara del teléfono para abrir esta página allí.', ios: 'Descargar en el App Store', android: 'Disponible en Google Play', noTrack: 'Sin cookies y sin seguimiento en esta página.', end: '.', sep: ' ' },
+      pt: { title: 'Você foi convidado para o Poleris', codeLead: 'Seu código de convite:', have: 'Já tem o Poleris? Abra o app', open: 'Abrir no Poleris', then: 'Depois toque em “{x}”.', hint: 'Se nada acontecer, o Poleris ainda não está instalado neste celular.', newCircle: 'Novo no Poleris? Copie o código primeiro e depois instale', copyCode: 'Copiar código', copyHandle: 'Copiar nome de usuário', copied: 'Copiado.', copyFail: 'Não deu para copiar. Selecione o texto acima e copie.', install: 'Instale o Poleris, abra o app e crie uma conta.', go: 'Vá em {x}.', circleEnter: 'Toque em “{label}”, cole o código e toque em “{submit}”.', newFriend: 'Novo no Poleris? Instale o app e depois adicione quem te convidou', friendEnter: 'Em “{label}”, digite {handle} e toque em “{submit}”.', friendNote: '“{label}” só aparece nos seus primeiros 14 dias. Depois disso, use “{search}”.', newGeneric: 'Novo no Poleris? Instale o app', lead: 'Escreva o que você quer. Volte a isso todo dia com um pequeno passo, uma nota curta e um minuto de calma.', qr: 'Está no computador? Escaneie com a câmera do celular para abrir esta página nele.', ios: 'Baixar na App Store', android: 'Disponível no Google Play', noTrack: 'Sem cookies e sem rastreamento nesta página.', end: '.', sep: ' ' },
+      de: { title: 'Du bist zu Poleris eingeladen', codeLead: 'Dein Einladungscode:', have: 'Du hast Poleris schon? Öffne die App', open: 'In Poleris öffnen', then: 'Tippe dann auf „{x}“.', hint: 'Wenn nichts passiert, ist Poleris auf diesem Handy noch nicht installiert.', newCircle: 'Neu bei Poleris? Kopiere zuerst den Code, dann installiere die App', copyCode: 'Code kopieren', copyHandle: 'Benutzernamen kopieren', copied: 'Kopiert.', copyFail: 'Kopieren hat nicht geklappt. Markiere den Text oben und kopiere ihn.', install: 'Installiere Poleris, öffne die App und erstelle ein Konto.', go: 'Geh zu {x}.', circleEnter: 'Tippe auf „{label}“, füge den Code ein und tippe auf „{submit}“.', newFriend: 'Neu bei Poleris? Installiere die App, dann füge die Person hinzu, die dich eingeladen hat', friendEnter: 'Gib unter „{label}“ {handle} ein und tippe auf „{submit}“.', friendNote: '„{label}“ erscheint nur in deinen ersten 14 Tagen. Danach nutze „{search}“.', newGeneric: 'Neu bei Poleris? Installiere die App', lead: 'Schreib auf, was du dir wünschst. Komm jeden Tag darauf zurück, mit einem kleinen Schritt, einer kurzen Notiz und einer ruhigen Minute.', qr: 'Am Computer? Scanne den Code mit der Handykamera, um diese Seite dort zu öffnen.', ios: 'Laden im App Store', android: 'Jetzt bei Google Play', noTrack: 'Keine Cookies und kein Tracking auf dieser Seite.', end: '.', sep: ' ' },
+      it: { title: 'Un invito per te su Poleris', codeLead: 'Il tuo codice di invito:', have: 'Hai già Poleris? Apri l’app', open: 'Apri in Poleris', then: 'Poi tocca “{x}”.', hint: 'Se non succede nulla, Poleris non è ancora installata su questo telefono.', newCircle: 'Nuovo su Poleris? Prima copia il codice, poi installa l’app', copyCode: 'Copia codice', copyHandle: 'Copia nome utente', copied: 'Copiato.', copyFail: 'Copia non riuscita. Seleziona il testo qui sopra e copialo.', install: 'Installa Poleris, aprila e crea un account.', go: 'Vai su {x}.', circleEnter: 'Tocca “{label}”, incolla il codice e tocca “{submit}”.', newFriend: 'Nuovo su Poleris? Installa l’app, poi aggiungi chi ti ha invitato', friendEnter: 'In “{label}”, scrivi {handle} e tocca “{submit}”.', friendNote: '“{label}” compare solo nei tuoi primi 14 giorni. Dopo, usa “{search}”.', newGeneric: 'Nuovo su Poleris? Installa l’app', lead: 'Scrivi ciò che desideri. Tornaci ogni giorno con un piccolo passo, una breve nota e un minuto di calma.', qr: 'Sei al computer? Inquadra il codice con la fotocamera del telefono per aprire questa pagina lì.', ios: 'Scarica su App Store', android: 'Disponibile su Google Play', noTrack: 'Nessun cookie e nessun tracciamento su questa pagina.', end: '.', sep: ' ' },
+      ja: { title: 'Polerisへの招待', codeLead: '招待コード：', have: 'Polerisをお持ちの方：アプリで開く', open: 'Polerisで開く', then: '次に「{x}」をタップしてください。', hint: '何も起きない場合、このスマートフォンにはまだPolerisが入っていません。', newCircle: 'Polerisが初めての方：先にコードをコピーしてからインストール', copyCode: 'コードをコピー', copyHandle: 'ユーザー名をコピー', copied: 'コピーしました。', copyFail: 'コピーできませんでした。上の文字を選択してコピーしてください。', install: 'Polerisをインストールして開き、アカウントを作成します。', go: '{x}を開きます。', circleEnter: '「{label}」をタップし、コードを貼り付けて「{submit}」をタップします。', newFriend: 'Polerisが初めての方：インストールしてから友だちを追加', friendEnter: '「{label}」に{handle}と入力し、「{submit}」をタップします。', friendNote: '「{label}」は登録後14日間だけ表示されます。その後は「{search}」を使ってください。', newGeneric: 'Polerisが初めての方：インストール', lead: '叶えたいことを書きましょう。毎日、小さな一歩と短いメモ、静かな1分でそこへ戻ります。', qr: 'パソコンでご覧ですか？スマートフォンのカメラでこのコードを読み取ると、このページを開けます。', ios: 'App Storeでダウンロード', android: 'Google Playで手に入れよう', noTrack: 'このページはCookieもトラッキングも使いません。', end: '。', sep: '' },
+      ko: { title: 'Poleris에 초대받았어요', codeLead: '초대 코드:', have: 'Poleris가 있나요? 앱에서 열기', open: 'Poleris에서 열기', then: '그다음 “{x}” 버튼을 누르세요.', hint: '아무 일도 일어나지 않으면 이 휴대폰에 아직 Poleris가 설치되지 않은 거예요.', newCircle: 'Poleris가 처음인가요? 먼저 코드를 복사한 뒤 설치하세요', copyCode: '코드 복사', copyHandle: '사용자 이름 복사', copied: '복사했어요.', copyFail: '복사하지 못했어요. 위의 텍스트를 선택해 복사하세요.', install: 'Poleris를 설치하고 열어 계정을 만드세요.', go: '{x} 화면을 여세요.', circleEnter: '“{label}” 항목을 누르고 코드를 붙여 넣은 뒤 “{submit}” 버튼을 누르세요.', newFriend: 'Poleris가 처음인가요? 설치한 뒤 친구를 추가하세요', friendEnter: '“{label}” 아래 입력란에 {handle} 입력 후 “{submit}” 버튼을 누르세요.', friendNote: '“{label}” 항목은 가입 후 14일 동안만 보여요. 그 뒤에는 “{search}”를 이용하세요.', newGeneric: 'Poleris가 처음인가요? 앱 설치하기', lead: '원하는 것을 적어 보세요. 매일 작은 한 걸음, 짧은 메모, 조용한 1분으로 다시 돌아와요.', qr: '컴퓨터로 보고 있나요? 휴대폰 카메라로 이 코드를 스캔하면 휴대폰에서 이 페이지가 열려요.', ios: 'App Store에서 다운로드', android: 'Google Play에서 받기', noTrack: '이 페이지는 쿠키와 추적을 사용하지 않아요.', end: '.', sep: ' ' }
+    };
+    var lang = 'en';
+    var prefs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en']);
+    for (var p = 0; p < prefs.length; p++) {
+      var two = String(prefs[p] || '').slice(0, 2).toLowerCase();
+      if (A[two]) { lang = two; break; }
+    }
+    var a = A[lang], b = B[lang];
+    document.documentElement.lang = lang;
+    var fill = function (s, map) { return s.replace(/\{(\w+)\}/g, function (m, k) { return map[k] !== undefined ? map[k] : m; }); };
+    var set = function (id, text) { var el = $(id); if (el) el.textContent = text; };
 
-    document.getElementById('i-code').textContent = code;
-    var open = document.getElementById('i-open');
-    open.href = isAndroid
-      ? 'intent://circle?circle=' + code + '#Intent;scheme=poleris;package=com.miapera.poleris;S.browser_fallback_url=' +
-        encodeURIComponent(play.href) + ';end'
-      : 'poleris://circle?circle=' + code;
+    set('lead', b.lead);
+    set('notrack', b.noTrack);
+    set('qr-text', b.qr);
+    $('ios').textContent = b.ios;
+    $('android').textContent = b.android;
+    var stores = document.querySelectorAll('.s-ios, .s-android');
+    for (var s = 0; s < stores.length; s++) {
+      var isI = stores[s].className.indexOf('s-ios') >= 0;
+      stores[s].href = isI ? iosHref : playHref;
+      stores[s].textContent = isI ? b.ios : b.android;
+    }
 
-    var copied = document.getElementById('i-copied');
-    document.getElementById('i-copy').addEventListener('click', function () {
-      var done = function () { copied.style.display = 'block'; };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(code).then(done, function () { fallbackCopy(); });
-      } else { fallbackCopy(); }
-      function fallbackCopy() {
+    var intent = function (path) {
+      return 'intent://' + path + '#Intent;scheme=poleris;package=' + PKG + ';S.browser_fallback_url=' + encodeURIComponent(playHref) + ';end';
+    };
+    var openHref = function (path) { return isAndroid ? intent(path) : 'poleris://' + path; };
+
+    var copyText = function (value, statusId, okText, failText) {
+      var status = $(statusId);
+      var done = function () { status.textContent = okText; };
+      var fail = function () { status.textContent = failText; };
+      var fallback = function () {
         var ta = document.createElement('textarea');
-        ta.value = code; ta.setAttribute('readonly', ''); ta.style.position = 'absolute'; ta.style.left = '-9999px';
+        ta.value = value; ta.setAttribute('readonly', ''); ta.style.position = 'absolute'; ta.style.left = '-9999px';
         document.body.appendChild(ta); ta.select();
-        try { if (document.execCommand('copy')) done(); } catch (e) {}
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
         document.body.removeChild(ta);
-      }
-    });
+        if (ok) done(); else fail();
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(value).then(done, fallback);
+      else fallback();
+    };
 
-    document.getElementById('invite').style.display = 'block';
-    document.getElementById('lead').style.display = 'none';
+    var qrUrl = BASE;
+    if (mode === 'circle') {
+      document.title = a.invited + ' · Poleris';
+      set('c-title', a.invited);
+      set('c-lead', b.codeLead);
+      set('c-code', code);
+      set('c-facts', a.sheetSub + b.sep + a.needsAccount + b.end);
+      set('c-have', b.have);
+      set('c-open', b.open);
+      set('c-then', fill(b.then, { x: a.join }));
+      set('c-hint', b.hint);
+      set('c-new', b.newCircle);
+      set('c-copy', b.copyCode);
+      set('c-s-install', b.install);
+      set('c-s-go', fill(b.go, { x: a.profile + ' > ' + a.circle }));
+      set('c-s-enter', fill(b.circleEnter, { label: a.codeLabel, submit: a.codeSubmit }));
+      $('c-open').href = openHref('circle?circle=' + code);
+      $('c-copy').addEventListener('click', function () { copyText(code, 'c-copied', b.copied, b.copyFail); });
+      $('circle').style.display = 'block';
+      qrUrl = BASE + '?circle=' + code + '&ct=circle';
+    } else if (mode === 'friend') {
+      document.title = b.title;
+      set('f-title', b.title);
+      set('f-by', fill(a.invitedBy.replace('{{handle}}', '{handle}'), { handle: ref }));
+      set('f-handle', '@' + ref);
+      set('f-have', b.have);
+      set('f-open', b.open);
+      set('f-hint', b.hint);
+      set('f-new', b.newFriend);
+      set('f-copy', b.copyHandle);
+      set('f-s-install', b.install);
+      set('f-s-go', fill(b.go, { x: a.profile + ' > ' + a.friends }));
+      set('f-s-enter', fill(b.friendEnter, { label: a.whoInvited, handle: ref, submit: a.whoSubmit }));
+      set('f-note', fill(b.friendNote, { label: a.whoInvited, search: a.search }));
+      $('f-open').href = openHref('friends/hub?ref=' + ref);
+      $('f-copy').addEventListener('click', function () { copyText(ref, 'f-copied', b.copied, b.copyFail); });
+      $('friend').style.display = 'block';
+      qrUrl = BASE + '?ref=' + ref + '&ct=invite';
+    } else if (mode === 'generic') {
+      document.title = b.title;
+      set('g-title', b.title);
+      set('g-lead', b.lead);
+      set('g-have', b.have);
+      set('g-open', b.open);
+      set('g-new', b.newGeneric);
+      if (params.has('circle')) { set('g-invalid', a.codeInvalid); $('g-invalid').style.display = 'block'; }
+      $('g-open').href = openHref('');
+      $('generic').style.display = 'block';
+      qrUrl = BASE + (ct ? '?ct=' + ct : '');
+    }
+    if (mode !== 'plain') $('plain').style.display = 'none';
+    if (mode !== 'plain' && !isPhone) drawQr(qrUrl);
+
+    // ---- QR (dis betik yok): bayt kipi, hata duzeltme M, surum 1-6 (en fazla 106 bayt) ----
+    function drawQr(text) {
+      var data = [];
+      var enc = unescape(encodeURIComponent(text));
+      for (var i = 0; i < enc.length; i++) data.push(enc.charCodeAt(i));
+      var V = [null, [16, 10, 1], [28, 16, 1], [44, 26, 1], [64, 18, 2], [86, 24, 2], [108, 16, 4]];
+      var ver = 0;
+      for (var v = 1; v <= 6; v++) if (data.length + 2 <= V[v][0]) { ver = v; break; }
+      if (!ver) return;
+      var dataCap = V[ver][0], ecLen = V[ver][1], nBlocks = V[ver][2];
+      var bits = [];
+      var push = function (val, len) { for (var k = len - 1; k >= 0; k--) bits.push((val >>> k) & 1); };
+      push(4, 4); push(data.length, 8);
+      for (i = 0; i < data.length; i++) push(data[i], 8);
+      push(0, Math.min(4, dataCap * 8 - bits.length));
+      while (bits.length % 8) bits.push(0);
+      for (var pad = 0xEC; bits.length < dataCap * 8; pad ^= 0xEC ^ 0x11) push(pad, 8);
+      var cw = [];
+      for (i = 0; i < bits.length; i += 8) { var byte = 0; for (var j = 0; j < 8; j++) byte = (byte << 1) | bits[i + j]; cw.push(byte); }
+
+      var mul = function (x, y) { var z = 0; for (var k = 7; k >= 0; k--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> k) & 1) * x; } return z & 0xFF; };
+      var divisor = []; for (i = 0; i < ecLen - 1; i++) divisor.push(0); divisor.push(1);
+      var root = 1;
+      for (i = 0; i < ecLen; i++) {
+        for (j = 0; j < divisor.length; j++) { divisor[j] = mul(divisor[j], root); if (j + 1 < divisor.length) divisor[j] ^= divisor[j + 1]; }
+        root = mul(root, 2);
+      }
+      var rem = function (block) {
+        var r = divisor.map(function () { return 0; });
+        block.forEach(function (bt) { var f = bt ^ r.shift(); r.push(0); divisor.forEach(function (c, idx) { r[idx] ^= mul(c, f); }); });
+        return r;
+      };
+      var per = dataCap / nBlocks, blocks = [], ecs = [];
+      for (i = 0; i < nBlocks; i++) { var blk = cw.slice(i * per, (i + 1) * per); blocks.push(blk); ecs.push(rem(blk)); }
+      var all = [];
+      for (i = 0; i < per; i++) for (j = 0; j < nBlocks; j++) all.push(blocks[j][i]);
+      for (i = 0; i < ecLen; i++) for (j = 0; j < nBlocks; j++) all.push(ecs[j][i]);
+
+      var size = 17 + 4 * ver;
+      var mod = [], fn = [];
+      for (i = 0; i < size; i++) { mod.push(new Array(size).fill(false)); fn.push(new Array(size).fill(false)); }
+      var setF = function (x, y, dark) { mod[y][x] = dark; fn[y][x] = true; };
+      var finder = function (cx, cy) {
+        for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++) {
+          var x = cx + dx, y = cy + dy;
+          if (x < 0 || y < 0 || x >= size || y >= size) continue;
+          var d = Math.max(Math.abs(dx), Math.abs(dy));
+          setF(x, y, d !== 2 && d !== 4);
+        }
+      };
+      for (i = 0; i < size; i++) { setF(6, i, i % 2 === 0); setF(i, 6, i % 2 === 0); }
+      finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
+      if (ver >= 2) {
+        var c = size - 7;
+        for (var dy = -2; dy <= 2; dy++) for (var dx = -2; dx <= 2; dx++) setF(c + dx, c + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+      }
+      var drawFormat = function (mask) {
+        var d = (0 << 3) | mask, r = d; // M = 00
+        for (var k = 0; k < 10; k++) r = (r << 1) ^ ((r >>> 9) * 0x537);
+        var f = ((d << 10) | r) ^ 0x5412;
+        var bit = function (k) { return ((f >>> k) & 1) !== 0; };
+        for (k = 0; k <= 5; k++) setF(8, k, bit(k));
+        setF(8, 7, bit(6)); setF(8, 8, bit(7)); setF(7, 8, bit(8));
+        for (k = 9; k < 15; k++) setF(14 - k, 8, bit(k));
+        for (k = 0; k < 8; k++) setF(size - 1 - k, 8, bit(k));
+        for (k = 8; k < 15; k++) setF(8, size - 15 + k, bit(k));
+        setF(8, size - 8, true);
+      };
+      drawFormat(0);
+      var idx = 0;
+      for (var right = size - 1; right >= 1; right -= 2) {
+        if (right === 6) right = 5;
+        for (var vert = 0; vert < size; vert++) for (j = 0; j < 2; j++) {
+          var x = right - j, up = ((right + 1) & 2) === 0, y = up ? size - 1 - vert : vert;
+          if (!fn[y][x] && idx < all.length * 8) { mod[y][x] = ((all[idx >>> 3] >>> (7 - (idx & 7))) & 1) !== 0; idx++; }
+        }
+      }
+      var maskFn = [
+        function (x, y) { return (x + y) % 2 === 0; }, function (x, y) { return y % 2 === 0; },
+        function (x) { return x % 3 === 0; }, function (x, y) { return (x + y) % 3 === 0; },
+        function (x, y) { return (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0; },
+        function (x, y) { return x * y % 2 + x * y % 3 === 0; },
+        function (x, y) { return (x * y % 2 + x * y % 3) % 2 === 0; },
+        function (x, y) { return ((x + y) % 2 + x * y % 3) % 2 === 0; }
+      ];
+      var applyMask = function (m) { for (var y = 0; y < size; y++) for (var x = 0; x < size; x++) if (!fn[y][x] && maskFn[m](x, y)) mod[y][x] = !mod[y][x]; };
+      var penalty = function () {
+        var pts = 0, dark = 0, x, y, run;
+        for (y = 0; y < size; y++) {
+          run = 1;
+          for (x = 1; x < size; x++) { if (mod[y][x] === mod[y][x - 1]) { run++; if (run === 5) pts += 3; else if (run > 5) pts++; } else run = 1; }
+        }
+        for (x = 0; x < size; x++) {
+          run = 1;
+          for (y = 1; y < size; y++) { if (mod[y][x] === mod[y - 1][x]) { run++; if (run === 5) pts += 3; else if (run > 5) pts++; } else run = 1; }
+        }
+        for (y = 0; y < size - 1; y++) for (x = 0; x < size - 1; x++) {
+          var cc = mod[y][x];
+          if (cc === mod[y][x + 1] && cc === mod[y + 1][x] && cc === mod[y + 1][x + 1]) pts += 3;
+        }
+        for (y = 0; y < size; y++) for (x = 0; x < size; x++) if (mod[y][x]) dark++;
+        pts += Math.floor(Math.abs(dark * 20 - size * size * 10) / (size * size)) * 10;
+        return pts;
+      };
+      var best = 0, bestPts = Infinity;
+      for (var m = 0; m < 8; m++) {
+        applyMask(m); drawFormat(m);
+        var pt = penalty();
+        if (pt < bestPts) { bestPts = pt; best = m; }
+        applyMask(m);
+      }
+      applyMask(best); drawFormat(best);
+
+      var q = 4, total = size + 2 * q, path = '';
+      for (y = 0; y < size; y++) for (x = 0; x < size; x++) if (mod[y][x]) path += 'M' + (x + q) + ' ' + (y + q) + 'h1v1h-1z';
+      var NS = 'http://www.w3.org/2000/svg';
+      var svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('viewBox', '0 0 ' + total + ' ' + total);
+      svg.setAttribute('role', 'img');
+      svg.setAttribute('aria-label', b.qr);
+      svg.setAttribute('shape-rendering', 'crispEdges');
+      var bg = document.createElementNS(NS, 'rect');
+      bg.setAttribute('width', String(total)); bg.setAttribute('height', String(total)); bg.setAttribute('fill', '#ffffff');
+      var fg = document.createElementNS(NS, 'path');
+      fg.setAttribute('d', path); fg.setAttribute('fill', '#08091A');
+      svg.appendChild(bg); svg.appendChild(fg);
+      $('qr-box').appendChild(svg);
+      $('qr').style.display = 'block';
+    }
   })();
 </script>
 </body>
