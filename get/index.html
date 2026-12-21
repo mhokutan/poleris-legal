@@ -9,6 +9,13 @@
 <style>
   .stores { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
   .store { display: inline-block; padding: 12px 20px; border: 1px solid #D9A94B; border-radius: 10px; font-family: system-ui, sans-serif; text-decoration: none; }
+  .invite { display: none; margin: 24px 0 8px; padding: 20px; border: 1px solid #D9A94B; border-radius: 14px; }
+  .invite h2 { margin-top: 0; }
+  .code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 28px; letter-spacing: 3px; margin: 12px 0; word-break: break-all; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0; }
+  .btn { display: inline-block; padding: 12px 20px; border-radius: 10px; border: 1px solid #D9A94B; background: transparent; color: inherit; font: inherit; font-family: system-ui, sans-serif; cursor: pointer; text-decoration: none; }
+  .btn.primary { background: #D9A94B; color: #0E1A26; }
+  .steps { margin: 8px 0 0; padding-left: 20px; }
 </style>
 </head>
 <body>
@@ -17,7 +24,25 @@
   <div class="star">&#10022; Poleris</div>
 </header>
 <h1>Poleris: Manifestation Journal</h1>
-<p>Write what you want. Come back to it every day with a small step, a short note and a quiet minute.</p>
+
+<section class="invite" id="invite">
+  <h2 id="i-title">You are invited to an Intention Circle</h2>
+  <p id="i-lead">Your invite code:</p>
+  <div class="code" id="i-code"></div>
+  <div class="actions">
+    <a class="btn primary" id="i-open" href="#">Open in Poleris</a>
+    <button class="btn" id="i-copy" type="button">Copy code</button>
+  </div>
+  <p id="i-copied" class="muted" style="display:none">Copied.</p>
+  <p id="i-how">If the app does not open, or you install it now:</p>
+  <ol class="steps">
+    <li id="i-s1">Install Poleris and open it.</li>
+    <li id="i-s2">Go to Profile &gt; Intention Circle.</li>
+    <li id="i-s3">Tap "Have an invite code?" and enter the code above.</li>
+  </ol>
+</section>
+
+<p id="lead">Write what you want. Come back to it every day with a small step, a short note and a quiet minute.</p>
 <div class="stores">
   <a class="store" id="ios" href="https://apps.apple.com/app/id6792844860">Download on the App Store</a>
   <a class="store" id="android" href="https://play.google.com/store/apps/details?id=com.miapera.poleris">Get it on Google Play</a>
@@ -28,8 +53,15 @@
   // Cihaza göre mağazaya yönlendirir. Kaynak bilgisi (utm_* veya kısa `ct`, ör. bio_tiktok,
   // pin_03, invite) Play'in kurulum referansına, `ct` ayrıca App Store bağlantısına eklenir.
   // Sadece harf, rakam, _ ve - kabul edilir; kimlik bilgisi yoktur.
+  //
+  // Niyet Çemberi daveti (`?circle=<10 hex>`): sayfa mağazaya OTOMATİK yönlendirmez (kod kaybolurdu).
+  // Kodu gösterir, "Poleris'te aç" (poleris://circle?circle=<kod>; Android'de intent://, uygulama yoksa Play)
+  // ve "Kodu kopyala" düğmeleri ile uygulamadaki elle kod girişi adımlarını yazar. Kod yalnız ^[0-9a-f]{10}$
+  // ise kullanılır ve textContent ile yazılır.
   (function () {
     var ua = navigator.userAgent || '';
+    var isAndroid = /android/i.test(ua);
+    var isIOS = /iphone|ipad|ipod|macintosh.*mobile/i.test(ua);
     var params = new URLSearchParams(location.search);
     var safe = function (v) { return /^[A-Za-z0-9_-]{1,40}$/.test(v || '') ? v : ''; };
     var utm = [];
@@ -39,8 +71,57 @@
     if (ct) document.getElementById('ios').href += '?ct=' + ct;
     var play = document.getElementById('android');
     if (utm.length) play.href += '&referrer=' + encodeURIComponent(utm.join('&'));
-    if (/android/i.test(ua)) location.replace(play.href);
-    else if (/iphone|ipad|ipod|macintosh.*mobile/i.test(ua)) location.replace(document.getElementById('ios').href);
+
+    var raw = (params.get('circle') || '').trim().toLowerCase();
+    var code = /^[0-9a-f]{10}$/.test(raw) ? raw : '';
+
+    if (!code) {
+      if (isAndroid) location.replace(play.href);
+      else if (isIOS) location.replace(document.getElementById('ios').href);
+      return;
+    }
+
+    var lang = (navigator.language || 'en').slice(0, 2).toLowerCase();
+    var T = {
+      en: ['You are invited to an Intention Circle', 'Your invite code:', 'Open in Poleris', 'Copy code', 'Copied.',
+           'If the app does not open, or you install it now:', 'Install Poleris and open it.',
+           'Go to Profile > Intention Circle.', 'Tap "Have an invite code?" and enter the code above.'],
+      tr: ['Bir Niyet Çemberi\'ne davet edildin', 'Davet kodun:', 'Poleris\'te aç', 'Kodu kopyala', 'Kopyalandı.',
+           'Uygulama açılmazsa ya da şimdi kuracaksan:', 'Poleris\'i kur ve aç.',
+           'Profil > Niyet Çemberi\'ne git.', '"Davet kodun mu var?" alanına yukarıdaki kodu gir.'],
+      fr: ['Tu es invité·e dans un Cercle d’intentions', 'Ton code d\'invitation :', 'Ouvrir dans Poleris', 'Copier le code', 'Copié.',
+           'Si l\'app ne s\'ouvre pas, ou si tu l\'installes maintenant :', 'Installe Poleris et ouvre-la.',
+           'Va dans Profil > Cercle d’intentions.', 'Touche « Tu as un code d’invitation ? » et saisis le code ci-dessus.']
+    };
+    var t = T[lang] || T.en;
+    var ids = ['i-title', 'i-lead', 'i-open', 'i-copy', 'i-copied', 'i-how', 'i-s1', 'i-s2', 'i-s3'];
+    for (var i = 0; i < ids.length; i++) document.getElementById(ids[i]).textContent = t[i];
+    if (lang === 'tr' || lang === 'fr') document.documentElement.lang = lang;
+
+    document.getElementById('i-code').textContent = code;
+    var open = document.getElementById('i-open');
+    open.href = isAndroid
+      ? 'intent://circle?circle=' + code + '#Intent;scheme=poleris;package=com.miapera.poleris;S.browser_fallback_url=' +
+        encodeURIComponent(play.href) + ';end'
+      : 'poleris://circle?circle=' + code;
+
+    var copied = document.getElementById('i-copied');
+    document.getElementById('i-copy').addEventListener('click', function () {
+      var done = function () { copied.style.display = 'block'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(done, function () { fallbackCopy(); });
+      } else { fallbackCopy(); }
+      function fallbackCopy() {
+        var ta = document.createElement('textarea');
+        ta.value = code; ta.setAttribute('readonly', ''); ta.style.position = 'absolute'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.select();
+        try { if (document.execCommand('copy')) done(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    });
+
+    document.getElementById('invite').style.display = 'block';
+    document.getElementById('lead').style.display = 'none';
   })();
 </script>
 </body>
